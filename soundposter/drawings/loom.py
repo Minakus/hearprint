@@ -45,7 +45,8 @@ def draw(page, song, theme, box):
         thick = tall * (0.38 + 0.56 * loud[r])
         y = y0 + fringe + (r + 0.5) * tall
         dark = to_hex(np.array(to_rgb(colours[0])) * 0.62)
-        shade.setdefault(dark, []).append([(x0, y - tall / 2), (x1, y - tall / 2), (x1, y + tall / 2), (x0, y + tall / 2)])
+        below, above = y - tall / 2 - 0.06 * (r > 0), y + tall / 2  # overlap hides hairlines between rows
+        shade.setdefault(dark, []).append([(x0, below), (x1, below), (x1, above), (x0, above)])
         breaks = np.flatnonzero(np.diff(cloth[r])) + 1
         for a, b in zip(np.r_[0, breaks], np.r_[breaks, 2 * HALF]):
             left, right = x0 + a * stitch + 0.05, x0 + b * stitch - 0.05
