@@ -1,0 +1,31 @@
+{
+  "about": "A night sky. The song is the milky way and its notes are the stars.",
+  "draw": "stars",
+  "font": "serif",
+  "title_size": 7.6,
+  "align": "center",
+  "margin": 8,
+  "palettes": {
+    "calm": {
+      "paper": "#13224A",
+      "ink": "#F3EBD3",
+      "accent": "#F6CF7A",
+      "dust": "#6F86B8",
+      "line": "#8FA3CC"
+    },
+    "restless": {
+      "paper": "#35193F",
+      "ink": "#F7E4DC",
+      "accent": "#FF9E7A",
+      "dust": "#9A6A97",
+      "line": "#C08BAA"
+    },
+    "driven": {
+      "paper": "#0B3B3C",
+      "ink": "#EAF6E6",
+      "accent": "#FFD23F",
+      "dust": "#4E9C91",
+      "line": "#79BDAE"
+    }
+  }
+}

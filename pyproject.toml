@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soundposter"
+version = "0.1.0"
+description = "Turn any audio file into a print-ready poster, drawn from the sound itself."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "soundposter/fonts/OFL.txt", "soundposter/fonts/README.md"]
+authors = [{ name = "Minakus" }]
+keywords = ["poster", "music", "audio", "generative-art", "svg"]
+dependencies = ["numpy>=1.26", "scipy>=1.11", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+soundposter = "soundposter.cli:main"
+
+[tool.setuptools]
+packages = ["soundposter", "soundposter.drawings"]
+
+[tool.setuptools.package-data]
+soundposter = ["themes/*.json", "fonts/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,29 @@
+{
+  "about": "A city at night. Towers rise with loudness, and every lit window is a note.",
+  "draw": "city",
+  "font": "heavy",
+  "small_font": "sans",
+  "title_size": 7,
+  "align": "left",
+  "margin": 8,
+  "palettes": {
+    "calm": {
+      "paper": "#1D2B53",
+      "ink": "#F7E3B5",
+      "accent": "#F7D488",
+      "inks": ["#34477A", "#0B1230"]
+    },
+    "restless": {
+      "paper": "#C9727A",
+      "ink": "#FFE6CF",
+      "accent": "#FFD9A8",
+      "inks": ["#A5566B", "#2B1436"]
+    },
+    "driven": {
+      "paper": "#1B0F3B",
+      "ink": "#FFF0C2",
+      "accent": "#FFC933",
+      "inks": ["#5B2A86", "#0D0620"]
+    }
+  }
+}

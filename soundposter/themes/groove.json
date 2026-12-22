@@ -1,0 +1,26 @@
+{
+  "about": "One spiral line, wound from the centre. A steady beat turns into spokes.",
+  "draw": "groove",
+  "font": "geometric",
+  "small_font": "sans",
+  "title_size": 7.6,
+  "align": "left",
+  "margin": 6,
+  "palettes": {
+    "calm": {
+      "paper": "#D5DFE3",
+      "ink": "#1C3A54",
+      "inks": ["#1C3A54", "#5F8797", "#B4623C"]
+    },
+    "restless": {
+      "paper": "#F0CFC4",
+      "ink": "#5E1738",
+      "inks": ["#5E1738", "#C2404F", "#2E4057"]
+    },
+    "driven": {
+      "paper": "#FFC82C",
+      "ink": "#1A1412",
+      "inks": ["#1A1412", "#D0202E", "#1D4E9E"]
+    }
+  }
+}

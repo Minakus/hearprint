@@ -1,0 +1,29 @@
+{
+  "about": "A flat-woven rug. Each note ties a diamond; quiet passages wear thin.",
+  "draw": "loom",
+  "font": "heavy",
+  "small_font": "sans",
+  "title_size": 5.6,
+  "align": "left",
+  "margin": 9,
+  "palettes": {
+    "calm": {
+      "paper": "#DFE3DD",
+      "ink": "#22333F",
+      "grounds": ["#2C4A5E", "#48697A", "#7E9AA0"],
+      "inks": ["#E2D3AE", "#A9502F", "#22333F", "#8FAE9B"]
+    },
+    "restless": {
+      "paper": "#EBDCD3",
+      "ink": "#3A1B26",
+      "grounds": ["#8A2B3A", "#B4533F", "#5A2338"],
+      "inks": ["#EBC3A2", "#23384A", "#E09A2B", "#3A1B26"]
+    },
+    "driven": {
+      "paper": "#F2E3C4",
+      "ink": "#1B1B2B",
+      "grounds": ["#C4161C", "#16305E", "#E7A422"],
+      "inks": ["#F2E3C4", "#1B1B2B", "#E7A422", "#1F7A6B"]
+    }
+  }
+}

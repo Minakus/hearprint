@@ -1,0 +1,29 @@
+{
+  "about": "Cut paper on a grid. Bass, melody and treble each have their own shape.",
+  "draw": "blocks",
+  "font": "heavy",
+  "small_font": "sans",
+  "title_size": 7,
+  "align": "left",
+  "margin": 8,
+  "palettes": {
+    "calm": {
+      "paper": "#E6E9EC",
+      "ink": "#26364A",
+      "grounds": ["#C9D6DC", "#DDE3DA", "#AFC3C9"],
+      "inks": ["#3D6079", "#8CA9B0", "#D98A4E", "#26364A"]
+    },
+    "restless": {
+      "paper": "#F6E7DF",
+      "ink": "#3B2347",
+      "grounds": ["#F2C9B8", "#E8DAD9", "#D9A9B4"],
+      "inks": ["#6B3A6E", "#C8643C", "#2F6F73", "#3B2347"]
+    },
+    "driven": {
+      "paper": "#F4EEDD",
+      "ink": "#151515",
+      "grounds": ["#F4B81C", "#E8E0C8", "#E9552F"],
+      "inks": ["#1B3F94", "#151515", "#F4EEDD", "#D3222A"]
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "about": "Pots on shelves, each thrown to the loudness of one passage.",
+  "draw": "kiln",
+  "font": "geometric",
+  "small_font": "sans",
+  "title_size": 7,
+  "align": "left",
+  "margin": 9,
+  "palettes": {
+    "calm": {
+      "paper": "#DCE0DB",
+      "ink": "#3B4A4C",
+      "inks": ["#F5F3EC", "#8FA5A3", "#5F7A80"],
+      "glaze": ["#4C6A78", "#B9C4BC", "#C98B62"]
+    },
+    "restless": {
+      "paper": "#C9A58E",
+      "ink": "#3A2420",
+      "inks": ["#5A2E28", "#EBD9C8", "#8A4636"],
+      "glaze": ["#E3B98F", "#3A2420", "#C96A44"]
+    },
+    "driven": {
+      "paper": "#1F3FA6",
+      "ink": "#F3EFE2",
+      "inks": ["#F3EFE2", "#FF6B3D", "#F7C331"],
+      "glaze": ["#111B45", "#FF9A6E", "#D7263D"]
+    }
+  }
+}

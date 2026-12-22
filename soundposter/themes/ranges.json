@@ -1,0 +1,28 @@
+{
+  "about": "Mountain ranges, one ridge for each stretch of the song. Silence is a plain.",
+  "draw": "ranges",
+  "font": "serif",
+  "title_size": 8,
+  "align": "left",
+  "margin": 8,
+  "palettes": {
+    "calm": {
+      "paper": "#F1D8C6",
+      "ink": "#F1D8C6",
+      "accent": "#E4674A",
+      "inks": ["#DDBDB4", "#A08DA6", "#5A6790", "#2A3A63", "#141D3B"]
+    },
+    "restless": {
+      "paper": "#CDDFD8",
+      "ink": "#DCE9E3",
+      "accent": "#F6F3E6",
+      "inks": ["#AECBC3", "#6F9F99", "#3A7072", "#1B474D", "#0C2A31"]
+    },
+    "driven": {
+      "paper": "#FF9A5C",
+      "ink": "#FFD9A0",
+      "accent": "#FFE9A8",
+      "inks": ["#F0603F", "#C22C4C", "#7F1A55", "#42104A", "#1D0730"]
+    }
+  }
+}
