@@ -10,6 +10,8 @@ import numpy as np
 
 SR = 22050
 BLOCK = SR * 20
+# How ffmpeg, new or old, reports sound it had to skip. A broken cover picture has other lines.
+SKIPPED = re.compile(r"^\[(aist|in)#|Error while decoding stream|CRC mismatch", re.MULTILINE)
 
 
 class AudioError(Exception):
@@ -26,8 +28,11 @@ def _ffmpeg(path, *args):
     return [exe, "-v", "error", "-nostdin", "-i", str(source), *args]
 
 
-def blocks(path):
-    """Yield float32 blocks of mono audio, so an hour of sound never sits in memory."""
+def blocks(path, report=None):
+    """Yield float32 blocks of mono audio, so an hour of sound never sits in memory.
+
+    A dict given as `report` gets "damaged": whether parts of the file could not be read.
+    """
     cmd = _ffmpeg(path, "-map", "0:a:0", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-")
     # A damaged file can print more errors than a pipe holds, which would block ffmpeg.
     errors = tempfile.TemporaryFile()
@@ -49,6 +54,8 @@ def blocks(path):
         silent = not message or "matches no streams" in message
         reason = "it has no audio in it" if silent else message.splitlines()[-1]
         raise AudioError(f"Could not read any sound from {path}: {reason}")
+    if report is not None:
+        report["damaged"] = proc.returncode != 0 or bool(SKIPPED.search(message))
 
 
 def _stored(text):

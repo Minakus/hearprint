@@ -36,7 +36,10 @@ def main(argv=None):
             return 0
         song = poster.hear(args.audio, args.title, args.subtitle)
         if song["silent"]:
-            print("This file is silent, so the poster will be nearly empty.", file=sys.stderr)
+            print("This file is almost entirely silent, so the poster will be nearly empty.", file=sys.stderr)
+        if song["damaged"]:
+            print("Parts of this file are damaged and could not be read, so the poster may lack some of its sound.",
+                  file=sys.stderr)
         if absent := missing(song["title"] + song["subtitle"]):
             print(f"No font on this computer has these characters, so they are not drawn properly: {absent}",
                   file=sys.stderr)

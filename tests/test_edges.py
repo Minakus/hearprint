@@ -35,9 +35,66 @@ def test_a_damaged_file_still_gives_a_poster(sounds, tmp_path):
     assert poster.hear(bad)["duration"] > 60
 
 
+def spoiled(path, start, stop):
+    """Overwrite scattered bytes between two shares of the file."""
+    data = np.frombuffer(path.read_bytes(), np.uint8).copy()
+    data[int(len(data) * start) : int(len(data) * stop) : 97] = 7
+    path.write_bytes(data.tobytes())
+    return path
+
+
+@pytest.mark.parametrize("name, codec", [("t.mp3", "libmp3lame"), ("t.flac", "flac"), ("t.m4a", "aac"), ("t.opus", "libopus")])
+def test_damage_is_reported(sounds, tmp_path, capsys, name, codec):
+    file = tmp_path / name
+    subprocess.run(["ffmpeg", "-v", "error", "-t", "20", "-i", str(sounds["techno"]), "-c:a", codec, str(file)], check=True)
+    assert main([str(file), "-o", str(tmp_path / "p.svg")]) == 0
+    assert capsys.readouterr().err == ""
+    assert main([str(spoiled(file, 0.2, 0.8)), "-o", str(tmp_path / "p.svg")]) == 0
+    assert "damaged" in capsys.readouterr().err
+
+
+def test_a_damaged_cover_is_not_damaged_sound(sounds, tmp_path):
+    cover, file = tmp_path / "c.png", tmp_path / "t.mp3"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=600x600:d=0.04", "-frames:v", "1", str(cover)], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-t", "3", "-i", str(sounds["techno"]), "-i", str(cover), "-map", "0:a", "-map", "1:v",
+                    "-c:v", "copy", str(file)], check=True)
+    data = file.read_bytes()
+    at = data.index(b"IDAT") + 10
+    file.write_bytes(data[:at] + b"\7" * 500 + data[at + 500 :])
+    assert not listen(file)["damaged"]
+
+
 def test_silence_is_reported(wav, tmp_path, capsys):
     assert main([str(wav("quiet.wav", np.zeros(RATE))), "-o", str(tmp_path / "p.svg")]) == 0
     assert "silent" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("last_bit", [0, 1])
+def test_silence_draws_nothing(wav, last_bit):
+    """An empty 16-bit recording is all zeros, or still holds its last bit of noise."""
+    noise = np.random.default_rng(0).integers(-last_bit, last_bit + 1, RATE * 20) / 32767
+    song = listen(wav("noise.wav", noise))
+    assert song["silent"] and len(song["sections"]) == 1 and not len(song["events"])
+    assert not song["loud"].any() and not song["relief"].any() and not song["bands"].any()
+
+
+@pytest.mark.parametrize("volume", ["0.01", "0.001", "0.0003"])
+def test_a_very_quiet_file_is_not_silent(sounds, tmp_path, volume):
+    """Down to -70 dB the poster is that of the same sound at full volume."""
+    quiet = tmp_path / "quiet.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-i", str(sounds["piano"]), "-af", f"volume={volume}", "-c:a", "pcm_f32le", str(quiet)], check=True)
+    loud, soft = listen(sounds["piano"]), listen(quiet)
+    assert not soft["silent"]
+    assert np.allclose(loud["loud"], soft["loud"], atol=0.02)
+    assert len(loud["events"]) == pytest.approx(len(soft["events"]), abs=2)
+
+
+@pytest.mark.parametrize("seconds, silent", [(60, False), (600, True)])
+def test_one_knock_in_a_silent_file_is_kept(wav, seconds, silent):
+    samples = np.zeros(RATE * seconds)
+    samples[RATE * 30 : RATE * 30 + 9000] = np.sin(np.arange(9000) / 8) * np.exp(-np.arange(9000) / 1500) * 0.5
+    song = listen(wav("knock.wav", samples))
+    assert song["silent"] == silent and 0 < (song["loud"] > 0.1).mean() < 0.02
 
 
 def test_stereo_matches_mono(wav):

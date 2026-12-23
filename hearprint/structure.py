@@ -111,7 +111,7 @@ def listen(path):
     """Turn a sound file into the `song` dict that every drawing works from."""
     raw = measure(path)
     beats, clarity = pulse(raw["flux"])
-    song = {k: raw[k] for k in ("duration", "loud", "bands", "notes", "silent")}
+    song = {k: raw[k] for k in ("duration", "loud", "bands", "notes", "silent", "damaged")}
     song["duration"] = max(raw["duration"], DT)
     song["beats"] = beats if clarity >= 0.35 else np.zeros(0)
     song["pulse"] = clarity

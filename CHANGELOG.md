@@ -13,3 +13,5 @@ First version.
 - PNG files have the exact pixel size with older Matplotlib too.
 - `--all` draws every theme on one contact sheet.
 - Long files keep their detail: `kiln`, `loom`, `meadow` and `stars` pick notes from every half minute instead of the loudest passage, and the glaze bands of `kiln` no longer shrink to hairlines.
+- A file with damaged parts gives a warning.
+- Very quiet recordings, as long as their loudest parts are above -85 dBFS, give the same poster as louder ones. The warning about a silent file now appears only when the poster really is nearly empty.

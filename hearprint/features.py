@@ -12,6 +12,7 @@ N_LONG, N_SHORT = 4096, 1024
 LOW_NOTE, N_NOTES = 36, 60  # MIDI C2 to B6
 BAND_EDGES = (30, 200, 2000, 10000)
 FLOOR_DB = -45.0  # this far under the loudest parts counts as silence
+SILENT_DB = -85.0  # a file that never gets louder holds only the rounding noise of 16-bit audio
 
 
 def _note_filters():
@@ -38,7 +39,7 @@ def _frame_features(frames, bank, win_long, win_short):
     return np.sqrt((short**2).mean(1)), np.stack(bands, 1), mel, spectrum @ bank.T
 
 
-def _stream(path):
+def _stream(path, report):
     bank = _note_filters()
     win_long, win_short = np.hanning(N_LONG).astype("f4"), np.hanning(N_SHORT).astype("f4")
     held = np.zeros(N_LONG // 2, "f4")
@@ -53,7 +54,7 @@ def _stream(path):
             parts.append(_frame_features(view[i : i + 2048], bank, win_long, win_short))
         return buffer[count * HOP :]
 
-    for block in blocks(path):
+    for block in blocks(path, report):
         samples += len(block)
         held = take(np.concatenate([held, block]))
     take(np.concatenate([held, np.zeros(N_LONG, "f4")]))
@@ -61,7 +62,7 @@ def _stream(path):
 
 
 def _scaled_db(power, reference_db):
-    return np.clip((10 * np.log10(power + 1e-12) - reference_db - FLOOR_DB) / -FLOOR_DB, 0, 1)
+    return np.clip((10 * np.log10(power + 1e-18) - reference_db - FLOOR_DB) / -FLOOR_DB, 0, 1)
 
 
 def _tonal(notes):
@@ -75,8 +76,15 @@ def _tonal(notes):
 
 def measure(path):
     """Return the raw per-frame description of a sound file as a dict of arrays."""
-    duration, (rms, bands, mel, notes) = _stream(path)
-    reference = max(10 * np.log10(np.percentile(rms, 97) ** 2 + 1e-12), -65.0)
+    report = {}
+    duration, (rms, bands, mel, notes) = _stream(path, report)
+    usual, top = 20 * np.log10(np.percentile(rms, [97, 99.5]) + 1e-9)
+    silent = bool(top < SILENT_DB)
+    if silent:
+        hushed = rms < 10 ** (SILENT_DB / 20)
+        rms[hushed] = bands[hushed] = notes[hushed] = 0
+    # Where a few sounds break a long silence, the usual level is that of the silence.
+    reference = max(usual, -65.0 if silent else min(top - 20, -65.0))
     tonal = _tonal(notes)
     peak = max(np.percentile(tonal.max(1), 97), 10 ** (reference / 20) * 0.02)
     # Measure from the song's own level, so a quieter copy gives the same poster.
@@ -90,5 +98,6 @@ def measure(path):
         "notes": np.clip(tonal / peak, 0, 1),
         "mel": mel,
         "flux": flux - gaussian_filter1d(flux, 20),
-        "silent": bool(np.percentile(rms, 99.5) < 10 ** (-65 / 20)),
+        "silent": silent,
+        "damaged": report["damaged"],
     }
