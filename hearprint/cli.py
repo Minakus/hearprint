@@ -6,6 +6,7 @@ from pathlib import Path
 
 from . import poster
 from .audio import AudioError
+from .lettering import missing
 
 
 def _arguments(argv):
@@ -36,6 +37,9 @@ def main(argv=None):
         song = poster.hear(args.audio, args.title, args.subtitle)
         if song["silent"]:
             print("This file is silent, so the poster will be nearly empty.", file=sys.stderr)
+        if absent := missing(song["title"] + song["subtitle"]):
+            print(f"No font on this computer has these characters, so they are not drawn properly: {absent}",
+                  file=sys.stderr)
         name = "all" if args.all else Path(args.theme).stem
         output = Path(args.output or f"{Path(args.audio).stem}-{name}.png")
         if args.all:

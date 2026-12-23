@@ -2,6 +2,7 @@
 """Titles stored in files, files without sound, theme files with mistakes, and paper sizes."""
 import json
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -22,7 +23,8 @@ START=500
 END=1000
 title=Chapter two
 """
-CODECS = {"ogg": "libvorbis", "oga": "flac", "opus": "libopus", "mp3": "libmp3lame", "flac": "flac",
+DATA = Path(__file__).parent / "data"
+CODECS = {"ogg": "copy", "oga": "flac", "opus": "libopus", "mp3": "libmp3lame", "flac": "flac",
           "m4a": "aac", "wav": "pcm_s16le", "mka": "libopus"}
 
 
@@ -31,7 +33,9 @@ def ffmpeg(*args):
 
 
 def tagged(path, *options):
-    ffmpeg("-f", "lavfi", "-i", "sine=440:d=1", *options, "-c:a", CODECS[path.suffix[1:]], path)
+    # Not every ffmpeg can write Vorbis (Homebrew's cannot), so a ready-made tone gets the tags.
+    source = ["-i", DATA / "tone.ogg"] if path.suffix == ".ogg" else ["-f", "lavfi", "-i", "sine=440:d=1"]
+    ffmpeg(*source, *options, "-c:a", CODECS[path.suffix[1:]], path)
     return path
 
 
@@ -190,8 +194,7 @@ def test_a_theme_without_a_description_is_listed(tmp_path, monkeypatch, capsys):
 @pytest.mark.parametrize("options, expected", [
     (["-metadata:s:a:0", "title=Commentary"], {}), (["-metadata", "title=The Film"], {"title": "The Film"})])
 def test_an_ogg_video(tmp_path, options, expected):
-    ffmpeg("-f", "lavfi", "-i", "testsrc=d=1:s=64x64", "-f", "lavfi", "-i", "sine=d=1", *options,
-           "-c:v", "libtheora", "-c:a", "libvorbis", tmp_path / "v.ogv")
+    ffmpeg("-i", DATA / "tone.ogv", *options, "-c", "copy", tmp_path / "v.ogv")
     assert tags(tmp_path / "v.ogv") == expected
 
 
@@ -201,3 +204,8 @@ def test_a_very_long_title_is_quick(monkeypatch):
     monkeypatch.setattr(lettering, "outline", lambda *a: calls.append(a) or real(*a))
     lettering._wrapped("word " * 80 + "end", "sans", 7, 84)
     assert len(calls) < 15
+
+
+@pytest.mark.parametrize("name", ["tone.ogg", "tone.ogv"])
+def test_vorbis_sound_is_read(name):
+    assert sum(map(len, blocks(DATA / name))) == pytest.approx(22050, abs=1500)

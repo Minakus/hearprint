@@ -1,15 +1,17 @@
 # Author: Minakus
 """Set the title block. Text becomes outlines, so posters never depend on installed fonts."""
 from functools import lru_cache
-from pathlib import Path
+from pathlib import Path as File
 
-from matplotlib.font_manager import FontProperties, fontManager, get_font
-from matplotlib.textpath import TextPath
+import numpy as np
+from matplotlib.font_manager import FontProperties, findfont, fontManager, get_font
+from matplotlib.path import Path
+from matplotlib.textpath import text_to_path
 from matplotlib.transforms import Affine2D
 
 from .canvas import glyphs
 
-FONTS = Path(__file__).parent / "fonts"
+FONTS = File(__file__).parent / "fonts"
 FILES = {
     "serif": "LinLibertine_DR_G.ttf",
     "sans": "Rubik-Regular.ttf",
@@ -39,16 +41,30 @@ def outline(text, style, size):
     """Return the outline of one line of text, its left edge at x = 0, and its width."""
     if style == "geometric":
         text = text.replace(" ", "  ")  # its own word space is too narrow at title size
-    path = TextPath((0, 0), text, size=size, prop=_font(style, text), usetex=False)
-    if not len(path.vertices):
+    # Not TextPath: before Matplotlib 3.11 it crashes when no character has a shape.
+    points, codes = text_to_path.get_text_path(_font(style, text), text)
+    if not len(points):
         return None, 0.0
+    path = Path(np.asarray(points) * size / text_to_path.FONT_SCALE, codes)
     box = path.get_extents()
     return path.transformed(Affine2D().translate(-box.x0, 0)), box.width
 
 
 def _clean(text):
-    # A dollar sign would switch matplotlib to maths, and control characters have no shape.
-    return " ".join("".join(c if c.isprintable() else " " for c in text or "").split()).replace("$", r"\$")
+    return " ".join("".join(c if c.isprintable() else " " for c in text or "").split())
+
+
+def missing(text):
+    """The characters that neither a bundled nor an installed font can draw."""
+    left = dict.fromkeys(c for c in _clean(text) if not c.isspace())
+    installed = {f.name for f in fontManager.ttflist}
+    files = [FONTS / name for name in FILES.values()]
+    for file in files + [f for f in FALLBACKS if f in installed]:
+        if not left:
+            break
+        face = get_font(findfont(file) if isinstance(file, str) else str(file))
+        left = {c: None for c in left if not face.get_char_index(ord(c))}
+    return "".join(left)
 
 
 def _wrapped(text, style, size, room):

@@ -10,7 +10,7 @@ import pytest
 from PIL import Image
 
 from hearprint import poster
-from hearprint.canvas import save
+from hearprint.canvas import new_page, save
 
 THEMES = poster.theme_names()
 
@@ -96,3 +96,11 @@ def test_a_theme_can_be_one_json_file_anywhere(songs, tmp_path):
 def test_contact_sheet(songs, tmp_path):
     poster.sheet(songs["voice"], tmp_path / "all.png", width=120)
     assert Image.open(tmp_path / "all.png").width == 4 * (120 + 60) + 60
+
+
+@pytest.mark.parametrize("size", ["A3", "A4", "50x70", "33.3x47.7"])
+def test_no_pixel_is_lost_to_rounding(songs, size):
+    for dpi in (*range(20, 60), 72, 96):
+        buffer = io.BytesIO()
+        save(new_page(*poster.paper(size), "white"), buffer, dpi, "png")
+        assert Image.open(buffer).size == tuple(round(mm / 25.4 * dpi) for mm in poster.paper(size))

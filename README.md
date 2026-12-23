@@ -109,7 +109,7 @@ A new way of drawing is one short Python function next to it. [CONTRIBUTING.md](
 - Beat tracking expects a fairly steady tempo. Without one, themes fall back to equal slices of time.
 - Two songs with the same structure and similar loudness will look related, most of all in `ranges`. `loom`, `meadow` and `blocks` depend more on the notes.
 - Colours are RGB. A print shop may shift the brightest ones when it converts to CMYK. There is no bleed margin yet.
-- The bundled fonts cover Latin, Greek and Cyrillic between them. Other scripts use a font from your system, so those titles can differ between computers. Arabic and Indic scripts need Matplotlib 3.11 or newer.
+- The bundled fonts cover Latin, Greek and Cyrillic between them. Other scripts use a font from your system, so those titles can differ between computers, and you get a warning when no font has a character. Arabic and Indic scripts need Matplotlib 3.11 or newer, which needs Python 3.11.
 
 ## Similar projects
 

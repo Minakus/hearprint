@@ -69,5 +69,6 @@ def save(page, path, dpi=300, kind=None):
     metadata = {"svg": {"Date": None}, "pdf": {"CreationDate": None}, "png": {"Software": "hearprint"}}[kind]
     with matplotlib.rc_context({"svg.hashsalt": "hearprint", "path.simplify": False}):
         if kind == "png":
-            figure.set_size_inches(np.round(figure.get_size_inches() * dpi) / dpi)
+            # Older Matplotlib cuts 119.9999 pixels down to 119, so aim just above the whole number.
+            figure.set_size_inches((np.round(figure.get_size_inches() * dpi) + 1e-4) / dpi)
         figure.savefig(path, format=kind, dpi=dpi, metadata=metadata, facecolor=figure.get_facecolor())

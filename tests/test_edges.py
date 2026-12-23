@@ -5,7 +5,7 @@ import subprocess
 import numpy as np
 import pytest
 
-from hearprint import poster
+from hearprint import lettering, poster
 from hearprint.cli import main
 from hearprint.lettering import _wrapped, clock, outline
 from hearprint.structure import listen
@@ -62,6 +62,27 @@ def test_any_title(wav, tmp_path, title):
     song = poster.hear(wav("ünïcode dosya 音.wav", np.sin(np.arange(RATE) / 9) * 0.4), title, title)
     for theme in ("groove", "stars"):
         poster.make(song, theme, tmp_path / f"p-{theme}.svg")
+
+
+@pytest.mark.parametrize("title", ["夜の港", "\u2800", "a夜", "$5 $x$"])
+@pytest.mark.parametrize("style", ["serif", "sans", "heavy", "geometric"])
+def test_titles_no_font_can_draw(monkeypatch, title, style):
+    """As on a computer without Japanese fonts."""
+    monkeypatch.setattr("hearprint.lettering.FALLBACKS", ("DejaVu Sans",))
+    lettering._font.cache_clear()
+    outline(title, style, 7)
+    lettering._font.cache_clear()
+
+
+def test_missing_characters_are_reported(wav, tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr("hearprint.lettering.FALLBACKS", ("DejaVu Sans",))
+    lettering._font.cache_clear()
+    sound = str(wav("t.wav", np.ones(RATE) * 0.1))
+    assert main([sound, "--title", "a 夜の夜", "-o", str(tmp_path / "p.svg")]) == 0
+    assert "夜の" in capsys.readouterr().err
+    assert main([sound, "--title", "Полночь, Çığ $5", "-o", str(tmp_path / "p.svg")]) == 0
+    assert capsys.readouterr().err == ""
+    lettering._font.cache_clear()
 
 
 def test_long_titles_shrink_to_fit():

@@ -9,4 +9,6 @@ First version.
 - PNG at any resolution, SVG and PDF. A2, A3, A4, 50x70 cm and custom sizes.
 - Titles and artists are read from Ogg and Opus files too, and chapter names are never taken for the title.
 - Mistakes in a theme file, unusable sizes and files without sound each get a one-line explanation.
+- A title in a script no installed font covers gives a warning instead of a crash on Python 3.10.
+- PNG files have the exact pixel size with older Matplotlib too.
 - `--all` draws every theme on one contact sheet.
