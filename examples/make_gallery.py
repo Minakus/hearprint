@@ -12,8 +12,8 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
 import make_sounds  # noqa: E402
-from soundposter import poster  # noqa: E402
-from soundposter.canvas import save  # noqa: E402
+from hearprint import poster  # noqa: E402
+from hearprint.canvas import save  # noqa: E402
 
 IMAGES = Path(__file__).parents[1] / "docs" / "images"
 TITLES = {"song": "Paper Boats", "piano": "Slow Water", "techno": "Warehouse at Four", "voice": "Field Notes"}

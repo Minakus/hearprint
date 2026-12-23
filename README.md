@@ -1,11 +1,11 @@
-# soundposter
+# hearprint
 
 Turn any audio file into a print-ready poster, drawn from the sound itself.
 
 ![One song drawn in six themes: mountain ranges, a woven rug, wild flowers, a spiral groove, a night sky and cut paper](docs/images/one-song.png)
 
 ```
-python -m soundposter song.mp3 --theme ranges -o poster.png
+python -m hearprint song.mp3 --theme ranges -o poster.png
 ```
 
 One song, six themes. Nothing is looked up online: no cover art, no lyrics, no account. The shapes come from loudness, notes, beat and sections, so the same file always gives the same poster and another song gives another one.
@@ -15,8 +15,8 @@ One song, six themes. Nothing is looked up online: no cover art, no lyrics, no a
 You need Python 3.10 or newer and [ffmpeg](https://ffmpeg.org/download.html) on your PATH.
 
 ```
-git clone https://github.com/Minakus/soundposter
-cd soundposter
+git clone https://github.com/Minakus/hearprint
+cd hearprint
 pip install -e .
 ```
 
@@ -24,7 +24,7 @@ No song at hand? Make the demo sounds, then draw one:
 
 ```
 python examples/make_sounds.py sounds
-python -m soundposter sounds/piano.wav --theme loom --title "Slow Water" -o poster.png
+python -m hearprint sounds/piano.wav --theme loom --title "Slow Water" -o poster.png
 ```
 
 ## Three sounds you can tell apart
@@ -86,10 +86,10 @@ An A3 PNG of a two-minute song takes about 2 seconds on a desktop PC, and an hou
 
 ## Your own theme
 
-A new look is one JSON file. Copy one from [`soundposter/themes`](soundposter/themes), change the colours, font or title size, and pass its path:
+A new look is one JSON file. Copy one from [`hearprint/themes`](hearprint/themes), change the colours, font or title size, and pass its path:
 
 ```
-python -m soundposter song.mp3 --theme my-theme.json -o poster.png
+python -m hearprint song.mp3 --theme my-theme.json -o poster.png
 ```
 
 `font` and `small_font` can be `serif`, `sans`, `heavy` or `geometric`. `title_size` goes from 1 to 20 and `margin` from 0 to 20, on a page 100 units wide. A mistake in the file gets a one-line explanation.
@@ -113,11 +113,11 @@ A new way of drawing is one short Python function next to it. [CONTRIBUTING.md](
 
 ## Similar projects
 
-- [BeatPrints](https://github.com/TrueMyst/BeatPrints) makes music posters from cover art, track details and lyrics. Choose it if you want the album on your wall; soundposter draws the audio and knows nothing about the album.
-- [songprint](https://github.com/dlrztrk00/songprint) also draws a poster from notes and loudness, in the browser with nothing to install. soundposter is a command line tool with several themes, vector output and paper sizes.
+- [BeatPrints](https://github.com/TrueMyst/BeatPrints) makes music posters from cover art, track details and lyrics. Choose it if you want the album on your wall; hearprint draws the audio and knows nothing about the album.
+- [songprint](https://github.com/dlrztrk00/songprint) also draws a poster from notes and loudness, in the browser with nothing to install. hearprint is a command line tool with several themes, vector output and paper sizes.
 - [chromatune](https://github.com/vilaskr/chromatune) turns songs into palettes, gradients and wallpapers, also in the browser.
 - [maptoposter](https://github.com/originalankur/maptoposter) does this for city maps. Its idea of one command and many small theme files inspired this project; no code is shared.
 
 ## Licence
 
-MIT, by Minakus. The bundled fonts are under the SIL Open Font License, see [`soundposter/fonts`](soundposter/fonts/README.md).
+MIT, by Minakus. The bundled fonts are under the SIL Open Font License, see [`hearprint/fonts`](hearprint/fonts/README.md).

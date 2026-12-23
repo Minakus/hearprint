@@ -1,5 +1,5 @@
 # Author: Minakus
-"""Command line: python -m soundposter song.mp3 --theme groove -o poster.png"""
+"""Command line: python -m hearprint song.mp3 --theme groove -o poster.png"""
 import argparse
 import sys
 from pathlib import Path
@@ -9,7 +9,7 @@ from .audio import AudioError
 
 
 def _arguments(argv):
-    parser = argparse.ArgumentParser(prog="soundposter", description="Turn any audio file into a print-ready poster.")
+    parser = argparse.ArgumentParser(prog="hearprint", description="Turn any audio file into a print-ready poster.")
     parser.add_argument("audio", nargs="?", help="any file ffmpeg can read: mp3, wav, flac, m4a, a video...")
     parser.add_argument("-t", "--theme", default="groove", help="theme name, or the path of a theme .json file")
     parser.add_argument("-o", "--output", help="poster.png, poster.svg or poster.pdf (default: <audio>-<theme>.png)")
@@ -43,7 +43,7 @@ def main(argv=None):
         else:
             poster.make(song, args.theme, output, args.size, args.dpi, args.mood)
     except (AudioError, ValueError, OSError) as problem:
-        print(f"soundposter: {problem}", file=sys.stderr)
+        print(f"hearprint: {problem}", file=sys.stderr)
         return 1
     print(output)
     return 0

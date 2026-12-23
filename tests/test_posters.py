@@ -9,8 +9,8 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from soundposter import poster
-from soundposter.canvas import save
+from hearprint import poster
+from hearprint.canvas import save
 
 THEMES = poster.theme_names()
 

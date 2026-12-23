@@ -5,9 +5,9 @@ import subprocess
 
 import pytest
 
-from soundposter import poster
-from soundposter.audio import AudioError, blocks, tags
-from soundposter.cli import main
+from hearprint import poster
+from hearprint.audio import AudioError, blocks, tags
+from hearprint.cli import main
 
 CHAPTERS = """;FFMETADATA1
 {head}[CHAPTER]
@@ -163,7 +163,7 @@ def own_colouring(monkeypatch, tmp_path, change):
     for name in poster.theme_names():
         (tmp_path / f"{name}.json").write_text(json.dumps(poster.load_theme(name)), "utf-8")
     (tmp_path / "aqua.json").write_text(json.dumps(change(poster.load_theme("groove"))), "utf-8")
-    monkeypatch.setattr("soundposter.theming.THEMES", tmp_path)
+    monkeypatch.setattr("hearprint.theming.THEMES", tmp_path)
 
 
 @pytest.mark.parametrize("change, message", [
@@ -196,7 +196,7 @@ def test_an_ogg_video(tmp_path, options, expected):
 
 
 def test_a_very_long_title_is_quick(monkeypatch):
-    from soundposter import lettering
+    from hearprint import lettering
     calls, real = [], lettering.outline
     monkeypatch.setattr(lettering, "outline", lambda *a: calls.append(a) or real(*a))
     lettering._wrapped("word " * 80 + "end", "sans", 7, 84)

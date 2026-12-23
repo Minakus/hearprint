@@ -66,8 +66,8 @@ def save(page, path, dpi=300, kind=None):
     """Write PNG, SVG or PDF. The same page always gives the same bytes."""
     kind = kind or str(path).rsplit(".", 1)[-1].lower()
     figure = page.figure
-    metadata = {"svg": {"Date": None}, "pdf": {"CreationDate": None}, "png": {"Software": "soundposter"}}[kind]
-    with matplotlib.rc_context({"svg.hashsalt": "soundposter", "path.simplify": False}):
+    metadata = {"svg": {"Date": None}, "pdf": {"CreationDate": None}, "png": {"Software": "hearprint"}}[kind]
+    with matplotlib.rc_context({"svg.hashsalt": "hearprint", "path.simplify": False}):
         if kind == "png":
             figure.set_size_inches(np.round(figure.get_size_inches() * dpi) / dpi)
         figure.savefig(path, format=kind, dpi=dpi, metadata=metadata, facecolor=figure.get_facecolor())

@@ -12,15 +12,15 @@ python examples/make_sounds.py sounds
 
 ## Add a colouring: one JSON file
 
-Copy a file in `soundposter/themes`, rename it and edit it. `draw` names the drawing it uses. Keep all three palettes, each with the same keys. The fonts are `serif`, `sans`, `heavy` and `geometric`. Check it with:
+Copy a file in `hearprint/themes`, rename it and edit it. `draw` names the drawing it uses. Keep all three palettes, each with the same keys. The fonts are `serif`, `sans`, `heavy` and `geometric`. Check it with:
 
 ```
-python -m soundposter sounds/song.wav --theme your-theme -o poster.png
+python -m hearprint sounds/song.wav --theme your-theme -o poster.png
 ```
 
 ## Add a drawing: one function and its JSON file
 
-Create `soundposter/drawings/ladder.py`:
+Create `hearprint/drawings/ladder.py`:
 
 ```python
 # Author: you
@@ -38,7 +38,7 @@ def draw(page, song, theme, box):
         lines(page, [[(50 - half, y), (50 + half, y)]], theme["ink"], 0.1 + 0.3 * length)
 ```
 
-Then add `soundposter/themes/ladder.json` with `"draw": "ladder"`. The tests pick it up by themselves.
+Then add `hearprint/themes/ladder.json` with `"draw": "ladder"`. The tests pick it up by themselves.
 
 The page is 100 units wide, y points up, and `box` is the area left free by the title. `canvas.py` has `shapes`, `lines`, `dots` and `arc`.
 

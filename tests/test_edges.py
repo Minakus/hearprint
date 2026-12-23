@@ -5,10 +5,10 @@ import subprocess
 import numpy as np
 import pytest
 
-from soundposter import poster
-from soundposter.cli import main
-from soundposter.lettering import _wrapped, clock, outline
-from soundposter.structure import listen
+from hearprint import poster
+from hearprint.cli import main
+from hearprint.lettering import _wrapped, clock, outline
+from hearprint.structure import listen
 
 RATE = 22050
 

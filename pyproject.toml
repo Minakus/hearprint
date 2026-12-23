@@ -3,13 +3,13 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "soundposter"
+name = "hearprint"
 version = "0.1.0"
 description = "Turn any audio file into a print-ready poster, drawn from the sound itself."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
-license-files = ["LICENSE", "soundposter/fonts/OFL.txt", "soundposter/fonts/README.md"]
+license-files = ["LICENSE", "hearprint/fonts/OFL.txt", "hearprint/fonts/README.md"]
 authors = [{ name = "Minakus" }]
 keywords = ["poster", "music", "audio", "generative-art", "svg"]
 dependencies = ["numpy>=1.26", "scipy>=1.11", "matplotlib>=3.8"]
@@ -18,13 +18,13 @@ dependencies = ["numpy>=1.26", "scipy>=1.11", "matplotlib>=3.8"]
 test = ["pytest>=7"]
 
 [project.scripts]
-soundposter = "soundposter.cli:main"
+hearprint = "hearprint.cli:main"
 
 [tool.setuptools]
-packages = ["soundposter", "soundposter.drawings"]
+packages = ["hearprint", "hearprint.drawings"]
 
 [tool.setuptools.package-data]
-soundposter = ["themes/*.json", "fonts/*"]
+hearprint = ["themes/*.json", "fonts/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
