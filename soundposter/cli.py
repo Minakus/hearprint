@@ -13,7 +13,7 @@ def _arguments(argv):
     parser.add_argument("audio", nargs="?", help="any file ffmpeg can read: mp3, wav, flac, m4a, a video...")
     parser.add_argument("-t", "--theme", default="groove", help="theme name, or the path of a theme .json file")
     parser.add_argument("-o", "--output", help="poster.png, poster.svg or poster.pdf (default: <audio>-<theme>.png)")
-    parser.add_argument("-s", "--size", default="A3", help="A2, A3, A4, 50x70 or any WIDTHxHEIGHT in cm (default: A3)")
+    parser.add_argument("-s", "--size", default="A3", help=f"A2, A3, A4 or {poster.LIMITS} (default: A3)")
     parser.add_argument("--dpi", type=int, default=300, help="PNG resolution (default: 300)")
     parser.add_argument("--title", help='default: the title stored in the file, else its name. "" for none')
     parser.add_argument("--subtitle", help='default: the artist stored in the file. "" for none')

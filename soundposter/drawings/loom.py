@@ -40,7 +40,7 @@ def draw(page, song, theme, box):
     for r in range(rows):
         kind = section_at(song, (r + 0.5) / rows * song["duration"])["kind"]
         ground = grounds[kind % len(grounds)]
-        others = [yarn for yarn in yarns if yarn != ground]
+        others = [yarn for yarn in yarns if yarn != ground] or yarns
         colours = [ground, *(others[(kind + k) % len(others)] for k in range(3))]
         thick = tall * (0.38 + 0.56 * loud[r])
         y = y0 + fringe + (r + 0.5) * tall

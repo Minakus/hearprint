@@ -7,4 +7,6 @@ First version.
 - Reads any file ffmpeg can decode and measures loudness, bass/mid/treble, notes, beat and sections.
 - Eight themes: blocks, city, groove, kiln, loom, meadow, ranges, stars. Each has three colourings, chosen by the sound.
 - PNG at any resolution, SVG and PDF. A2, A3, A4, 50x70 cm and custom sizes.
+- Titles and artists are read from Ogg and Opus files too, and chapter names are never taken for the title.
+- Mistakes in a theme file, unusable sizes and files without sound each get a one-line explanation.
 - `--all` draws every theme on one contact sheet.

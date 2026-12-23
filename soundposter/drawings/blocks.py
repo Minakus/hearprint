@@ -53,6 +53,7 @@ def draw(page, song, theme, box):
     beats = cuts(song, rows * columns)
     if len(beats) - 1 == rows * columns:
         edges = beats
+    inks = [theme["inks"][i % len(theme["inks"])] for i in range(4)]
     grounds, pitches = theme["grounds"], song["events"][:, 2]
     low, high = np.percentile(pitches, [4, 96]) if len(pitches) else (48, 72)
     span = (low - 2, max(high + 2, low + 14))
@@ -61,4 +62,4 @@ def draw(page, song, theme, box):
         kind = section_at(song, (start + end) / 2)["kind"]
         shapes(page, [_square(x, y, side)], grounds[kind % len(grounds)])
     for (x, y), start, end in zip(corners, edges, edges[1:]):
-        _tile(page, song, theme["inks"], start, end, x, y, side, span)
+        _tile(page, song, inks, start, end, x, y, side, span)

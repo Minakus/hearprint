@@ -83,7 +83,7 @@ def test_clock():
     (["{text}"], "Could not read any sound"),
     (["{empty}"], "Could not read any sound"),
     (["{tone}", "-t", "nope"], "Choose from"),
-    (["{tone}", "-s", "huge"], "Unknown size"),
+    (["{tone}", "-s", "huge"], "Cannot use size"),
     (["{tone}", "-s", "70x50"], "upright"),
     (["{tone}", "-o", "poster.gif"], ".png, .svg or .pdf"),
     (["{tone}", "--dpi", "99999"], "dpi does not work"),

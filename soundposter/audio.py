@@ -1,5 +1,6 @@
 # Author: Minakus
 """Decode any audio file to mono float samples through ffmpeg."""
+import re
 import shutil
 import subprocess
 import tempfile
@@ -45,16 +46,35 @@ def blocks(path):
         proc.wait()
         errors.close()
     if total == 0:
-        reason = message.splitlines()[-1] if message else "it has no audio in it"
+        silent = not message or "matches no streams" in message
+        reason = "it has no audio in it" if silent else message.splitlines()[-1]
         raise AudioError(f"Could not read any sound from {path}: {reason}")
+
+
+def _stored(text):
+    """Read title and artist from ffmpeg's metadata format, stopping before chapters."""
+    found = {}
+    # A value may run over several lines; a backslash guards its line ends and special characters.
+    for line in re.findall(r"(?:\\.|[^\\\n])+", text, re.DOTALL):
+        if line.startswith("["):
+            break
+        key, _, value = line.partition("=")
+        value = " ".join(re.sub(r"\\(.)", r"\1", value, flags=re.DOTALL).split("\n")).strip()
+        if key.lower() in ("title", "artist") and value:
+            found.setdefault(key.lower(), value)
+    return found
 
 
 def tags(path):
     """Return the title and artist stored in the file, if any."""
-    out = subprocess.run(_ffmpeg(path, "-f", "ffmetadata", "-"), capture_output=True).stdout
-    found = {}
-    for line in out.decode("utf-8", "replace").splitlines():
-        key, sep, value = line.partition("=")
-        if sep and key.lower() in ("title", "artist"):
-            found.setdefault(key.lower(), value.replace("\\", "").strip())
+    def read(*options):
+        command = _ffmpeg(path, *options, "-f", "ffmetadata", "-")
+        command[command.index("error")] = "info"
+        done = subprocess.run(command, capture_output=True)
+        return _stored(done.stdout.decode("utf-8", "replace")), done.stderr
+
+    found, log = read()
+    # Ogg keeps its tags on the audio stream. Elsewhere a stream title is a label like "English 5.1".
+    if b"Input #0, ogg" in log:
+        found = {**read("-map_metadata", "0:s:a:0")[0], **found}
     return found

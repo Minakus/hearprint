@@ -2,7 +2,6 @@
 """Put a song, a theme and a paper size together."""
 import importlib
 import io
-import json
 import re
 from pathlib import Path
 
@@ -12,23 +11,11 @@ from .audio import tags
 from .canvas import new_page, save
 from .lettering import caption
 from .structure import listen
+from .theming import MOODS, load_theme, theme_names
 
-THEMES = Path(__file__).parent / "themes"
 SIZES = {"A2": (420, 594), "A3": (297, 420), "A4": (210, 297)}
-MOODS = ("calm", "restless", "driven")
 MAX_PIXELS = 20000
-
-
-def theme_names():
-    return sorted(p.stem for p in THEMES.glob("*.json"))
-
-
-def load_theme(name):
-    """Load a theme by name, or from a path ending in .json."""
-    path = Path(name) if str(name).endswith(".json") else THEMES / f"{name}.json"
-    if not path.is_file():
-        raise ValueError(f"No theme called {name}. Choose from: {', '.join(theme_names())}")
-    return json.loads(path.read_text("utf-8"))
+LIMITS = "an upright WIDTHxHEIGHT, each side 5 to 200 cm, 1.2 to 1.8 times as tall as wide"
 
 
 def paper(size):
@@ -36,11 +23,9 @@ def paper(size):
     if size.upper() in SIZES:
         return SIZES[size.upper()]
     match = re.fullmatch(r"(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)", size.lower())
-    if not match or not all(5 <= float(v) <= 200 for v in match.groups()):
-        raise ValueError(f"Unknown size {size}. Use A2, A3, A4 or WIDTHxHEIGHT in cm, such as 50x70")
-    width, height = (float(v) * 10 for v in match.groups())
-    if not 1.2 <= height / width <= 1.8:
-        raise ValueError(f"{size} is too wide or too narrow: posters are upright, 1.2 to 1.8 times as tall as wide")
+    width, height = (float(v) * 10 for v in match.groups()) if match else (0, 0)
+    if not (50 <= width <= 2000 and 50 <= height <= 2000 and 1.2 <= height / width <= 1.8):
+        raise ValueError(f"Cannot use size {size}. Use A2, A3, A4 or {LIMITS}, such as 50x70")
     return width, height
 
 

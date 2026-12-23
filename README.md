@@ -73,9 +73,9 @@ Every theme draws in its own way, and each has three colourings: *calm*, *restle
 | --- | --- |
 | `-t`, `--theme` | A theme name, or the path of your own `.json` file. Default: `groove` |
 | `-o`, `--output` | `.png`, `.svg` or `.pdf` |
-| `-s`, `--size` | `A2`, `A3`, `A4`, `50x70`, or any width x height in cm. Default: `A3` |
+| `-s`, `--size` | `A2`, `A3`, `A4`, or an upright width x height in cm such as `50x70`: each side 5 to 200 cm, 1.2 to 1.8 times as tall as wide. Default: `A3` |
 | `--dpi` | PNG resolution. Default: 300 |
-| `--title`, `--subtitle` | Default: the title and artist stored in the file, else the file name. `""` leaves it out |
+| `--title`, `--subtitle` | Default: the title and artist stored in the file. Without a stored title, the file name. Chapter names and the labels of a video's audio tracks do not count. `""` leaves it out |
 | `--mood` | `calm`, `restless` or `driven` |
 | `--all` | Every theme on one contact sheet, handy for choosing |
 | `--list` | Show the themes |
@@ -91,6 +91,8 @@ A new look is one JSON file. Copy one from [`soundposter/themes`](soundposter/th
 ```
 python -m soundposter song.mp3 --theme my-theme.json -o poster.png
 ```
+
+`font` and `small_font` can be `serif`, `sans`, `heavy` or `geometric`. `title_size` goes from 1 to 20 and `margin` from 0 to 20, on a page 100 units wide. A mistake in the file gets a one-line explanation.
 
 A new way of drawing is one short Python function next to it. [CONTRIBUTING.md](CONTRIBUTING.md) shows a complete one in 12 lines.
 

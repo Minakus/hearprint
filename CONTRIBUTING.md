@@ -12,7 +12,7 @@ python examples/make_sounds.py sounds
 
 ## Add a colouring: one JSON file
 
-Copy a file in `soundposter/themes`, rename it and edit it. `draw` names the drawing it uses. Keep all three palettes, each with the same keys. Check it with:
+Copy a file in `soundposter/themes`, rename it and edit it. `draw` names the drawing it uses. Keep all three palettes, each with the same keys. The fonts are `serif`, `sans`, `heavy` and `geometric`. Check it with:
 
 ```
 python -m soundposter sounds/song.wav --theme your-theme -o poster.png
