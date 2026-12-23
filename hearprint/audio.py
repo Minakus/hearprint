@@ -24,7 +24,7 @@ def _ffmpeg(path, *args):
         raise AudioError("ffmpeg was not found. Install it and make sure it is on your PATH.")
     source = Path(path).resolve()
     if not source.is_file():
-        raise AudioError(f"No such file: {path}")
+        raise AudioError(f"{path} is not a file" if source.exists() else f"No such file: {path}")
     return [exe, "-v", "error", "-nostdin", "-i", str(source), *args]
 
 

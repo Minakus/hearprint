@@ -68,8 +68,9 @@ def make(song, theme_name, output, size="A3", dpi=300, chosen_mood=None):
     kind = Path(output).suffix.lower()
     if kind not in (".png", ".svg", ".pdf"):
         raise ValueError(f"Cannot write {output}. Use a name ending in .png, .svg or .pdf")
-    if kind == ".png" and not 20 <= dpi <= MAX_PIXELS / (max(paper(size)) / 25.4):
-        raise ValueError(f"{dpi} dpi does not work for {size}. Use a lower --dpi, or write an SVG or PDF")
+    most = int(MAX_PIXELS / (max(paper(size)) / 25.4))
+    if kind == ".png" and not 20 <= dpi <= most:
+        raise ValueError(f"{dpi} dpi does not work for {size}. Use 20 to {most}, or write an SVG or PDF")
     save(compose(song, theme_name, size, chosen_mood), output, dpi)
 
 

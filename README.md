@@ -74,7 +74,7 @@ Every theme draws in its own way, and each has three colourings: *calm*, *restle
 | `-t`, `--theme` | A theme name, or the path of your own `.json` file. Default: `groove` |
 | `-o`, `--output` | `.png`, `.svg` or `.pdf` |
 | `-s`, `--size` | `A2`, `A3`, `A4`, or an upright width x height in cm such as `50x70`: each side 5 to 200 cm, 1.2 to 1.8 times as tall as wide. Default: `A3` |
-| `--dpi` | PNG resolution. Default: 300 |
+| `--dpi` | PNG resolution: 20 or more, up to 20,000 pixels on the long side. Default: 300 |
 | `--title`, `--subtitle` | Default: the title and artist stored in the file. Without a stored title, the file name. Chapter names and the labels of a video's audio tracks do not count. `""` leaves it out |
 | `--mood` | `calm`, `restless` or `driven` |
 | `--all` | Every theme on one contact sheet, handy for choosing |

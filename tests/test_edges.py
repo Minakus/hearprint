@@ -1,5 +1,6 @@
 # Author: Minakus
 """Awkward input: tiny, silent, stereo, hour-long, broken, and titles in any script."""
+import io
 import subprocess
 
 import numpy as np
@@ -142,6 +143,28 @@ def test_missing_characters_are_reported(wav, tmp_path, monkeypatch, capsys):
     lettering._font.cache_clear()
 
 
+def test_a_fallback_font_without_bold_is_no_news(wav, tmp_path, monkeypatch, capsys, caplog):
+    serif = lettering.FONTS / lettering.FILES["serif"]
+    lettering.fontManager.addfont(str(serif))
+    monkeypatch.setattr("hearprint.lettering.FALLBACKS", (lettering.get_font(str(serif)).family_name,))
+    lettering._font.cache_clear()
+    sound = str(wav("t.wav", np.ones(RATE) * 0.1))
+    assert main([sound, "-t", "loom", "--title", "a \u02b0", "-o", str(tmp_path / "p.svg")]) == 0
+    lettering._font.cache_clear()
+    assert not caplog.records and capsys.readouterr().err == ""
+
+
+@pytest.mark.parametrize("errors", ["surrogateescape", "strict"])  # what Python uses on Windows and elsewhere
+def test_a_pipe_that_cannot_show_the_file_name(wav, tmp_path, monkeypatch, errors):
+    """As on Windows, where a pipe takes only the characters of one code page."""
+    pipe = io.TextIOWrapper(io.BytesIO(), encoding="cp1254", errors=errors)
+    monkeypatch.setattr("sys.stdout", pipe)
+    poster_file = tmp_path / "🎵 日本 şarkı.svg"
+    assert main([str(wav("t.wav", np.ones(RATE) * 0.1)), "-o", str(poster_file)]) == 0
+    pipe.flush()
+    assert poster_file.is_file() and " şarkı.svg" in pipe.buffer.getvalue().decode("cp1254")
+
+
 def test_long_titles_shrink_to_fit():
     for text in ("a" * 300, "many words " * 20):
         rows, size = _wrapped(text.strip(), "heavy", 7, 84)
@@ -164,11 +187,20 @@ def test_clock():
     (["{tone}", "-s", "huge"], "Cannot use size"),
     (["{tone}", "-s", "70x50"], "upright"),
     (["{tone}", "-o", "poster.gif"], ".png, .svg or .pdf"),
-    (["{tone}", "--dpi", "99999"], "dpi does not work"),
+    (["{tone}", "--dpi", "99999"], "Use 20 to 1209"),
+    (["{tone}", "--dpi", "19"], "Use 20 to 1209"),
+    (["{tone}", "--dpi", "-5"], "Use 20 to 1209"),
+    (["{tone}", "--dpi", "0", "-s", "50x70"], "Use 20 to 725"),
+    (["{folder}"], "folder.svg is not a file"),
+    (["{tone}", "-o", "{folder}/a/b/p.png"], "There is no folder"),
+    (["{tone}", "-o", "{folder}/a/p.png", "--all"], "There is no folder"),
+    (["{tone}", "-o", "{folder}"], "Cannot open"),
 ])
 def test_mistakes_get_a_plain_answer(wav, tmp_path, capsys, arguments, message):
     (tmp_path / "text.mp3").write_text("this is not music")
     (tmp_path / "empty.mp3").write_bytes(b"")
-    names = {"text": tmp_path / "text.mp3", "empty": tmp_path / "empty.mp3", "tone": wav("t.wav", np.ones(RATE) * 0.1)}
+    (tmp_path / "folder.svg").mkdir()
+    names = {"folder": tmp_path / "folder.svg", "text": tmp_path / "text.mp3", "empty": tmp_path / "empty.mp3", "tone": wav("t.wav", np.ones(RATE) * 0.1)}
     assert main([a.format(**names) for a in arguments]) == 1
-    assert message in capsys.readouterr().err
+    error = capsys.readouterr().err
+    assert message in error and error.count("\n") == 1 and "Errno" not in error and "\\\\" not in error
