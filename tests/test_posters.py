@@ -11,6 +11,8 @@ from PIL import Image
 
 from hearprint import poster
 from hearprint.canvas import new_page, save
+from hearprint.features import DT
+from hearprint.timing import events_between
 
 THEMES = poster.theme_names()
 
@@ -51,6 +53,28 @@ def test_volume_does_not_change_the_poster(sounds, songs, theme, tmp_path):
 def test_each_kind_of_sound_gets_its_own_mood(songs):
     assert {name: poster.mood(song) for name, song in songs.items()} == {
         "piano": "calm", "techno": "driven", "voice": "restless"}
+
+
+@pytest.mark.parametrize("minutes", [2, 10, 60])
+def test_glaze_bands_show_however_long_the_file_is(minutes):
+    """Half-second notes, one every two seconds, on a steady sound."""
+    end, frames = minutes * 60.0, int(minutes * 60 / DT)
+    events = np.array([(t, 0.5, 60, 0.9) for t in np.arange(1, end - 1, 2)])
+    song = {"duration": end, "beats": np.zeros(0), "relief": np.full(frames, 0.8), "events": events,
+            "sections": [{"start": 0, "end": end, "kind": 0, "loud": 0.8}], "title": "", "subtitle": "", "energy": 0.5}
+    grey = picture(song, "kiln")
+    pots = abs(grey - grey[0, 0]) > 16
+    assert (grey[pots] < 150).mean() > 0.12
+
+
+@pytest.mark.parametrize("most", [7, 46, 130, 320])
+@pytest.mark.parametrize("seconds, reach", [(10, 0), (600, 510), (3600, 3080)])
+def test_a_long_window_is_not_summed_up_by_its_loudest_minute(seconds, reach, most):
+    times = np.arange(0, seconds, 0.25)
+    events = np.column_stack([times, np.full((len(times), 2), 0.5), np.where(times < 60, 0.9, 0.5)])
+    found = events_between({"events": events}, 0, seconds, most)
+    assert len(found) == min(most, len(times)) and (np.diff(found[:, 0]) > 0).all()
+    assert found[-1, 0] >= reach
 
 
 @pytest.mark.parametrize("kind", ["png", "svg", "pdf"])

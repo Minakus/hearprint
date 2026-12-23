@@ -22,9 +22,11 @@ def _pot(page, song, theme, start, end, cx, foot, wide, tall):
     inks = theme["inks"]
     shapes(page, [outline], inks[kind % len(inks)])
     glaze = theme["glaze"]
+    # In a long file a pot spans minutes, where a note to scale would be a hairline.
+    scale = min(end - start, 10.0)
     for time, length, pitch, strength in events_between(song, start, end, 7):
         a = (time - start) / (end - start)
-        b = min(0.985, a + max(0.012, length / (end - start) * 0.5))
+        b = min(0.985, a + max(0.012, length / scale * 0.5))
         pick = (t >= a) & (t <= b)
         if pick.sum() > 1:
             band = np.column_stack([np.r_[(cx - half)[pick], (cx + half)[pick][::-1]], np.r_[y[pick], y[pick][::-1]]])

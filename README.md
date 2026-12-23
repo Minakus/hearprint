@@ -107,6 +107,8 @@ A new way of drawing is one short Python function next to it. [CONTRIBUTING.md](
 
 - Notes are estimated from the mix. A solo instrument comes out close; in a dense mix you get the prominent pitches, not a transcription.
 - Beat tracking expects a fairly steady tempo. Without one, themes fall back to equal slices of time.
+- A page holds only so much. `kiln`, `loom`, `meadow` and `stars` draw the strongest notes of every half minute, not all of them. In an hour-long file one turn of `groove` lasts over two minutes, so a steady beat gives a fine texture instead of spokes.
+- A long recording that stays much the same throughout counts as one section: a single flower in `meadow`, and one colour in most themes.
 - Two songs with the same structure and similar loudness will look related, most of all in `ranges`. `loom`, `meadow` and `blocks` depend more on the notes.
 - Colours are RGB. A print shop may shift the brightest ones when it converts to CMYK. There is no bleed margin yet.
 - The bundled fonts cover Latin, Greek and Cyrillic between them. Other scripts use a font from your system, so those titles can differ between computers, and you get a warning when no font has a character. Arabic and Indic scripts need Matplotlib 3.11 or newer, which needs Python 3.11.

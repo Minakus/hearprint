@@ -12,3 +12,4 @@ First version.
 - A title in a script no installed font covers gives a warning instead of a crash on Python 3.10.
 - PNG files have the exact pixel size with older Matplotlib too.
 - `--all` draws every theme on one contact sheet.
+- Long files keep their detail: `kiln`, `loom`, `meadow` and `stars` pick notes from every half minute instead of the loudest passage, and the glaze bands of `kiln` no longer shrink to hairlines.

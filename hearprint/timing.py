@@ -41,10 +41,16 @@ def section_at(song, seconds):
 
 
 def events_between(song, start, end, most=None):
-    """Notes that begin in a window, limited to the `most` prominent ones."""
+    """Notes that begin in a window. `most` keeps that many: the prominent ones of every half minute."""
     events = song["events"]
     found = events[(events[:, 0] >= start) & (events[:, 0] < end)]
     if most is not None and len(found) > most:
         weight = found[:, 3] * np.sqrt(found[:, 1])
-        found = found[np.sort(np.argsort(-weight, kind="stable")[:most])]
+        # The strongest notes of a long window sit close together, so each part of it takes turns.
+        parts = np.clip((end - start) / 30, 1, most)
+        part = (found[:, 0] - start) / (end - start) * parts // 1
+        order = np.lexsort((-weight, part))
+        turn = np.empty(len(found))
+        turn[order] = np.arange(len(found)) - np.searchsorted(part, part)
+        found = found[np.sort(np.lexsort((-weight, turn))[:most])]
     return found
