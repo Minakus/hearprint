@@ -8,6 +8,8 @@ from ..timing import cuts, curve, events_between
 
 ROWS, TOWERS, PANES = 4, 9, 5
 
+NEEDS = {"accent": str, "inks": list}  # palette entries besides paper and ink
+
 
 def _box(x, y, wide, tall):
     return [(x, y), (x + wide, y), (x + wide, y + tall), (x, y + tall)]

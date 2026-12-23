@@ -5,6 +5,8 @@ import numpy as np
 from ..canvas import arc, dots, shapes
 from ..timing import cuts, curve, events_between, section_at
 
+NEEDS = {"grounds": list, "inks": list}  # palette entries besides paper and ink
+
 
 SEAM = 0.03  # neighbouring shapes overlap by this much, or a hairline shows between them
 

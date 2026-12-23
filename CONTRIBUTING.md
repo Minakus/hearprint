@@ -27,6 +27,8 @@ Create `soundposter/drawings/ladder.py`:
 """A ladder with one rung for each note."""
 from ..canvas import lines
 
+NEEDS = {}  # palette entries besides paper and ink, such as {"inks": list, "accent": str}
+
 
 def draw(page, song, theme, box):
     x0, y0, x1, y1 = box

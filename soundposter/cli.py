@@ -28,11 +28,11 @@ def _arguments(argv):
 
 def main(argv=None):
     args = _arguments(argv)
-    if args.list:
-        for name in poster.theme_names():
-            print(f"{name:10} {poster.load_theme(name)['about']}")
-        return 0
     try:
+        if args.list:
+            for name in poster.theme_names():
+                print(f"{name:10} {poster.load_theme(name).get('about', '')}")
+            return 0
         song = poster.hear(args.audio, args.title, args.subtitle)
         if song["silent"]:
             print("This file is silent, so the poster will be nearly empty.", file=sys.stderr)

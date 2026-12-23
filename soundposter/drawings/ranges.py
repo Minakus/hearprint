@@ -8,6 +8,8 @@ from ..canvas import dots, shapes
 from ..features import DT
 from ..timing import cuts, curve
 
+NEEDS = {"accent": str, "inks": list}  # palette entries besides paper and ink
+
 
 def _blend(colours, t):
     stops = np.array([to_rgb(c) for c in colours])

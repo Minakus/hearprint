@@ -74,7 +74,9 @@ def tags(path):
         return _stored(done.stdout.decode("utf-8", "replace")), done.stderr
 
     found, log = read()
-    # Ogg keeps its tags on the audio stream. Elsewhere a stream title is a label like "English 5.1".
+    # Ogg keeps its tags on the streams. Elsewhere, and on the sound of an Ogg video, a stream
+    # title is a label like "English 5.1".
     if b"Input #0, ogg" in log:
-        found = {**read("-map_metadata", "0:s:a:0")[0], **found}
+        moving = [s for s in re.findall(rb"^ *Stream #0:.*: Video: .*", log, re.MULTILINE) if b"attached pic" not in s]
+        found = {**read("-map_metadata", "0:s:v:0" if moving else "0:s:a:0")[0], **found}
     return found

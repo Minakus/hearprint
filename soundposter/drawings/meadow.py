@@ -5,6 +5,8 @@ import numpy as np
 from ..canvas import dots, lines, shapes
 from ..timing import curve, events_between
 
+NEEDS = {"accent": str, "inks": list, "leaf": str, "stem": str}  # palette entries besides paper and ink
+
 
 def _leaf(x, y, angle, length, width):
     t = np.linspace(0, 1, 14)

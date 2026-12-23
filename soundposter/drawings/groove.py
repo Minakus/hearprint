@@ -12,6 +12,8 @@ from ..timing import cuts, curve
 
 STEPS = 1080  # points in one turn
 
+NEEDS = {"inks": list}  # palette entries besides paper and ink
+
 
 def draw(page, song, theme, box):
     x0, y0, x1, y1 = box

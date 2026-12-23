@@ -8,6 +8,8 @@ from scipy.sparse.csgraph import minimum_spanning_tree
 from ..canvas import dots, lines, shapes
 from ..timing import curve, events_between
 
+NEEDS = {"accent": str, "dust": str, "line": str}  # palette entries besides paper and ink
+
 
 def _river(box, height, t):
     """Centre line of the milky way and its unit normal, for t in 0..1."""

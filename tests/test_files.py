@@ -156,3 +156,48 @@ def test_one_colour_per_list_is_enough(sounds, theme, tmp_path):
 def test_refused_sizes_name_the_limits(size):
     with pytest.raises(ValueError, match="5 to 200 cm.*1.2 to 1.8 times"):
         poster.paper(size)
+
+
+def own_colouring(monkeypatch, tmp_path, change):
+    """Put an edited theme among the built-in ones, named so that it sorts first."""
+    for name in poster.theme_names():
+        (tmp_path / f"{name}.json").write_text(json.dumps(poster.load_theme(name)), "utf-8")
+    (tmp_path / "aqua.json").write_text(json.dumps(change(poster.load_theme("groove"))), "utf-8")
+    monkeypatch.setattr("soundposter.theming.THEMES", tmp_path)
+
+
+@pytest.mark.parametrize("change, message", [
+    (lambda t: (t["palettes"].pop("calm"), t)[1], '"palettes" needs "calm"'),
+    (no_inks, '"inks" in "calm" must be a list'),
+    (palette(inks="#000"), '"inks" in "calm" must be a list'),
+    (palette(ink=None), '"ink" in "calm"'),
+])
+def test_mistakes_in_an_added_theme(wav, tmp_path, monkeypatch, capsys, change, message):
+    own_colouring(monkeypatch, tmp_path, change)
+    assert main([str(wav("t.wav", [0.1] * 22050)), "-t", "aqua", "-o", str(tmp_path / "p.svg")]) == 1
+    assert message in capsys.readouterr().err
+    assert main(["--list"]) == 1
+    assert message in capsys.readouterr().err
+    assert poster.load_theme("groove")
+
+
+def test_a_theme_without_a_description_is_listed(tmp_path, monkeypatch, capsys):
+    own_colouring(monkeypatch, tmp_path, without("about"))
+    assert main(["--list"]) == 0
+    assert "aqua" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("options, expected", [
+    (["-metadata:s:a:0", "title=Commentary"], {}), (["-metadata", "title=The Film"], {"title": "The Film"})])
+def test_an_ogg_video(tmp_path, options, expected):
+    ffmpeg("-f", "lavfi", "-i", "testsrc=d=1:s=64x64", "-f", "lavfi", "-i", "sine=d=1", *options,
+           "-c:v", "libtheora", "-c:a", "libvorbis", tmp_path / "v.ogv")
+    assert tags(tmp_path / "v.ogv") == expected
+
+
+def test_a_very_long_title_is_quick(monkeypatch):
+    from soundposter import lettering
+    calls, real = [], lettering.outline
+    monkeypatch.setattr(lettering, "outline", lambda *a: calls.append(a) or real(*a))
+    lettering._wrapped("word " * 80 + "end", "sans", 7, 84)
+    assert len(calls) < 15

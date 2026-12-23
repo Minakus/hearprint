@@ -1,5 +1,6 @@
 # Author: Minakus
 """Load theme files and explain what is wrong with a home-made one."""
+import importlib
 import json
 from pathlib import Path
 
@@ -20,15 +21,6 @@ def _colour(value):
     return isinstance(value, str) and is_color_like(value)
 
 
-def _model(drawing):
-    """The palette of a built-in theme with the same drawing: which colours it needs."""
-    for name in theme_names():
-        theme = json.loads((THEMES / f"{name}.json").read_text("utf-8-sig"))
-        if theme.get("draw") == drawing:
-            return theme["palettes"]["calm"]
-    return {"paper": "", "ink": ""}
-
-
 def _problem(theme):
     """Say what is wrong with a theme, or return None."""
     if not isinstance(theme, dict):
@@ -46,13 +38,14 @@ def _problem(theme):
     palettes = theme.get("palettes")
     if not isinstance(palettes, dict):
         return f'"palettes" must hold {", ".join(MOODS)}'
-    model = _model(theme["draw"])
+    drawing = importlib.import_module(f".drawings.{theme['draw']}", __package__)
+    needs = {"paper": str, "ink": str, **getattr(drawing, "NEEDS", {})}
     for mood in MOODS:
         if not isinstance(palettes.get(mood), dict):
             return f'"palettes" needs "{mood}"'
-        for key, example in model.items():
+        for key, kind in needs.items():
             value = palettes[mood].get(key)
-            if isinstance(example, list):
+            if kind is list:
                 if not isinstance(value, list) or not value or not all(map(_colour, value)):
                     return f'"{key}" in "{mood}" must be a list of colours such as ["#1C3A54", "#B4623C"]'
             elif not _colour(value):

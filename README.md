@@ -94,7 +94,7 @@ python -m soundposter song.mp3 --theme my-theme.json -o poster.png
 
 `font` and `small_font` can be `serif`, `sans`, `heavy` or `geometric`. `title_size` goes from 1 to 20 and `margin` from 0 to 20, on a page 100 units wide. A mistake in the file gets a one-line explanation.
 
-A new way of drawing is one short Python function next to it. [CONTRIBUTING.md](CONTRIBUTING.md) shows a complete one in 12 lines.
+A new way of drawing is one short Python function next to it. [CONTRIBUTING.md](CONTRIBUTING.md) shows a complete one.
 
 ## How it works
 

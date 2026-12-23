@@ -57,6 +57,8 @@ def _wrapped(text, style, size, room):
     words = text.split(" ")
     if outline(text, style, size)[1] > room and len(words) > 1:
         halves = [[" ".join(words[:i]), " ".join(words[i:])] for i in range(1, len(words))]
+        # Outlining is slow, so only the most even splits compete.
+        halves = sorted(halves, key=lambda h: abs(len(h[0]) - len(h[1])))[:3]
         options.append(min(halves, key=lambda h: max(outline(t, style, size)[1] for t in h)))
     best = options[-1]
     widest = max(outline(t, style, size)[1] for t in best)

@@ -6,6 +6,8 @@ from scipy.ndimage import gaussian_filter1d
 from ..canvas import lines, shapes
 from ..timing import cuts, curve, events_between, section_at
 
+NEEDS = {"glaze": list, "inks": list}  # palette entries besides paper and ink
+
 
 def _pot(page, song, theme, start, end, cx, foot, wide, tall):
     steps = 280

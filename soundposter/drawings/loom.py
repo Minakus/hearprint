@@ -8,6 +8,8 @@ from ..timing import cuts, curve, events_between, section_at
 
 HALF = 25  # stitches from the edge to the mirror line
 
+NEEDS = {"grounds": list, "inks": list}  # palette entries besides paper and ink
+
 
 def _pattern(song, rows):
     """Colour index for each stitch of the left half: 0 is ground, 1 to 3 are motif yarns."""
