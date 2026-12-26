@@ -2,6 +2,8 @@
 
 Turn any audio file into a print-ready poster, drawn from the sound itself.
 
+![A 26 second tour: four sound files that look the same on disk, one of them drawn as a spiral poster, then in several themes](docs/images/tour.gif)
+
 ![One song drawn in six themes: mountain ranges, a woven rug, wild flowers, a spiral groove, a night sky and cut paper](docs/images/one-song.png)
 
 ```
